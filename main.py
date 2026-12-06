@@ -18,6 +18,8 @@ ENTRY = (
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 140:
+        raise SystemExit(f"entry is {len(ENTRY)} characters, gate is 1-140")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
